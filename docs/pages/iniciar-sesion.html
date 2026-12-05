@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — School Max</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="../assets/js/theme-init.js"></script>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barra superior mínima -->
+  <header class="px-md lg:px-xl h-16 flex items-center justify-between">
+    <a href="../index.html" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      <span>Volver al portal</span>
+    </a>
+
+    <div class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-xs gap-xs" role="group" aria-label="Selector de tema">
+      <button type="button" onclick="setTheme(&#39;light&#39;)" data-theme-btn="light" title="Modo claro" class="px-sm py-xs rounded-sm font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+      </button>
+      <button type="button" onclick="setTheme(&#39;dark&#39;)" data-theme-btn="dark" title="Modo oscuro" class="px-sm py-xs rounded-sm font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+      <button type="button" onclick="setTheme(&#39;system&#39;)" data-theme-btn="system" title="Usar tema del sistema" class="px-sm py-xs rounded-sm font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-md">
+    <section class="w-full max-w-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg">
+      <div class="flex flex-col items-center text-center gap-sm">
+        <img src="../assets/images/Logo_SIn_Margen.png" alt="Logo School Max" class="w-20 h-20 object-contain rounded-md bg-light-surface p-xs border border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Iniciar sesión</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ingresa tus credenciales institucionales para continuar</p>
+        </div>
+      </div>
+
+      <!-- Alerta de error (oculta por defecto, visible si falla validación) -->
+      <div id="login-error" role="alert" class="hidden items-start gap-sm p-md rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+        <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">error</span>
+        <div class="text-body-sm">
+          <p class="font-label text-label-md">Credenciales incorrectas</p>
+          <p>Revisa tu usuario y contraseña e intenta nuevamente.</p>
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Usuario o correo institucional</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-lg pointer-events-none">person</span>
+            <input id="login-user" type="text" value="c.roa@schoolmax.edu.co" placeholder="usuario@schoolmax.edu.co" required class="w-full rounded pl-xl pr-md py-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Contraseña</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-lg pointer-events-none">lock</span>
+            <input id="login-pass" type="password" value="schoolmax2026" placeholder="••••••••" required class="w-full rounded pl-xl pr-xl py-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <button type="button" onclick="togglePass()" aria-label="Mostrar u ocultar contraseña" class="absolute right-sm p-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span id="pass-eye" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div class="flex items-center justify-between gap-sm text-body-sm">
+          <label class="inline-flex items-center gap-xs cursor-pointer">
+            <input type="checkbox" checked class="rounded border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Recordarme</span>
+          </label>
+          <button type="button" onclick="showRecovery()" class="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:underline">¿Olvidaste tu contraseña?</button>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+          <span>Iniciar sesión</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button type="button" onclick="simulateError()" class="w-full py-xs text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary underline">
+          Probar estado de error de validación
+        </button>
+      </form>
+
+      <div class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="inline-flex items-center gap-xs">
+          <span class="material-symbols-outlined text-light-success dark:text-dark-success text-body-md" aria-hidden="true">check_circle</span>
+          Servidor Institucional Activo
+        </span>
+        <span>School Max 2026</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/iniciar-sesion.js"></script>
+
+
+</body></html>

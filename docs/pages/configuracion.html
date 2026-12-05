@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración del Sistema — School Max</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="../assets/js/theme-init.js"></script>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-dark-surface-container-lowest/60 hidden lg:hidden"></div>
+
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../index.html" class="flex items-center gap-sm">
+            <img src="../assets/images/Logo_SIn_Margen.png" alt="Logo School Max" class="w-9 h-9 object-contain rounded bg-light-surface p-xs border border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="block font-title text-title-md text-light-primary dark:text-dark-primary tracking-tight">SCHOOL MAX</span>
+              <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gestión Académica</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar()" aria-label="Cerrar menú lateral" class="lg:hidden p-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="p-md flex flex-col gap-xs" aria-label="Navegación principal">
+          <span class="px-sm pb-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Navegación</span>
+          <a href="./dashboard.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Inicio</span>
+          </a>
+          <a href="./usuarios.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span>Usuarios</span>
+          </a>
+          <a href="./matriculas.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_reg</span>
+            <span>Matrículas</span>
+          </a>
+          <a href="./cursos.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span>Cursos</span>
+          </a>
+          <a href="./notas.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span>
+            <span>Notas</span>
+          </a>
+          <a href="./boletines.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+            <span>Boletines</span>
+          </a>
+          <a href="./reportes.html" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span>Reportes</span>
+          </a>
+          <a href="./configuracion.html" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Configuración</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-sm">
+        <a href="./iniciar-sesion.html" class="flex items-center gap-sm px-md py-sm rounded text-light-danger dark:text-dark-danger hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/30 font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+        <div class="px-md flex items-center justify-between text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>School Max 2026</span>
+          <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 px-md lg:px-xl bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Abrir menú lateral" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Preferencias del Sistema</span>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="hidden md:inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md tabular-nums">Periodo: 1P - 2026</span>
+          <div class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-xs gap-xs" role="group" aria-label="Selector de tema">
+            <button type="button" onclick="setTheme(&#39;light&#39;)" data-theme-btn="light" title="Modo claro" class="px-sm py-xs rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span></button>
+            <button type="button" onclick="setTheme(&#39;dark&#39;)" data-theme-btn="dark" title="Modo oscuro" class="px-sm py-xs rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span></button>
+            <button type="button" onclick="setTheme(&#39;system&#39;)" data-theme-btn="system" title="Tema del sistema" class="px-sm py-xs rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span></button>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-md">CR</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md lg:p-xl flex flex-col gap-lg max-w-7xl w-full mx-auto">
+        <section class="p-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <h1 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary">Configuración</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Parámetros institucionales, apariencia de tema (Claro, Oscuro, Sistema) y opciones de School Max.</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+          <!-- Apariencia y Tema -->
+          <article class="p-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded flex items-center justify-center bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg">Apariencia y Tema</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verde corporativo + blanco en claro; azules oscuros y negros en oscuro.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <button type="button" onclick="setTheme(&#39;light&#39;)" class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center gap-xs hover:border-light-primary dark:hover:border-dark-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+                <span class="font-label text-label-md">Claro</span>
+              </button>
+              <button type="button" onclick="setTheme(&#39;dark&#39;)" class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center gap-xs hover:border-light-primary dark:hover:border-dark-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+                <span class="font-label text-label-md">Oscuro</span>
+              </button>
+              <button type="button" onclick="setTheme(&#39;system&#39;)" class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center gap-xs hover:border-light-primary dark:hover:border-dark-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span>
+                <span class="font-label text-label-md">Sistema</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Periodo Lectivo -->
+          <article class="p-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded flex items-center justify-center bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg">Período Lectivo Activo</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Periodo 1 (1P) - 2026 vigente para registro de notas.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm">
+              <select class="flex-1 rounded px-md py-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+                <option value="1P-2026">Periodo 1 (1P) - 2026</option>
+                <option value="2P-2026">Periodo 2 (2P) - 2026</option>
+                <option value="3P-2026">Periodo 3 (3P) - 2026</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- Roles y Permisos -->
+          <article class="p-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded flex items-center justify-center bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">shield_person</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg">Roles y Permisos</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Admin, Docente y Acudiente configurados según el modelo relacional.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Respaldos -->
+          <article class="p-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="w-10 h-10 rounded flex items-center justify-center bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">cloud_done</span>
+                </span>
+                <div>
+                  <h2 class="font-title text-title-lg">Respaldos y Datos</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sincronización local automática habilitada.</p>
+                </div>
+              </div>
+              <button type="button" onclick="resetDemoData()" class="shrink-0 px-md py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Restablecer</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/configuracion.js"></script>
+
+
+</body></html>
